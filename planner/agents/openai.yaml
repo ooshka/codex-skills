@@ -1,0 +1,4 @@
+interface:
+  display_name: "Planner"
+  short_description: "Plan next slice and produce executable Cases"
+  default_prompt: "Use $planner to assess this repository and produce the next small executable Case in agent_docs/."

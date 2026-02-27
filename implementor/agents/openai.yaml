@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementor"
+  short_description: "Implement planner Cases with minimal changes"
+  default_prompt: "Use $implementor to execute the selected agent_docs case with concise code changes and minimal tests."

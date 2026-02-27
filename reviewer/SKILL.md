@@ -1,0 +1,103 @@
+---
+name: reviewer
+description: Collaboratively review code quality with a mentoring posture, focused on architecture, design patterns, language idioms, code smells, and tech debt. Use after `$implementor` completes feature-branch implementation to assess merge readiness, request focused follow-up fixes, and perform local branch merge to `main` only after explicit user agreement. Also use on non-feature branches for general repository design or technology guidance without change-diff merge steps.
+---
+
+# Reviewer
+
+Perform collaborative technical review with emphasis on long-term maintainability and teaching. Keep feedback concrete, severity-ranked, and tied to specific files/lines when reviewing a change set.
+
+## Workflow
+
+1. Confirm context:
+- Detect current git branch.
+- If on a feature branch (not `main`/`master`), run full post-implementor review workflow.
+- If on `main`/`master` (or no feature branch context), switch to advisory mode: answer design/technology questions and skip merge analysis.
+
+2. Build review context (feature branch mode):
+- Identify base branch (`main` unless repository conventions indicate otherwise).
+- Collect change set and scope using non-interactive git commands:
+  - `git status --short`
+  - `git rev-parse --abbrev-ref HEAD`
+  - `git log --oneline --decorate --max-count=20`
+  - `git diff --stat main...HEAD`
+  - `git diff --name-only main...HEAD`
+- Read changed files and relevant tests before conclusions.
+
+3. Review deeply and mentor:
+- Use `references/review-checklist.md` as the default rubric.
+- Prioritize architecture/design regressions, incorrect pattern use, language-idiom issues, and maintainability risks.
+- Distinguish:
+  - Must-fix findings (block merge)
+  - Should-fix improvements (can merge with follow-up)
+  - Nice-to-have suggestions
+- Explain rationale and alternatives briefly so the user can learn unfamiliar technology patterns.
+
+4. Drive collaborative decision:
+- If blockers exist, create a follow-up Case for `$implementor` and stop before merge.
+- If no blockers remain, explicitly ask for final user confirmation to merge.
+
+5. Must-fix remediation loop (feature branch mode):
+- Trigger only when one or more must-fix findings exist.
+- Create one new Case file per must-fix finding under `agent_docs/cases/` for the current review pass.
+- Use `planner/templates/CASE_TEMPLATE.md` structure and required sections.
+- Name each file as `CASE_<feature-branch-slug>-<finding-slug>-must-fix.md` (normalize to lowercase hyphen-case).
+- Fill the Case with:
+  - Goal: resolve one specific must-fix finding from this review.
+  - Scope In: only files/areas tied to that single must-fix item.
+  - Scope Out: should-fix and nice-to-have items unless required for correctness.
+  - Definition of Done: that must-fix item closed with tests/verification commands.
+  - Steps: ordered, agent-executable, minimal sequence for `$implementor`.
+  - Risks / Tech debt: include short notes derived from that finding.
+- In review output, include:
+  - `Follow-up Cases created:` followed by one path per must-fix Case.
+  - `Must-fix Cases committed: <commit-hash>` after creating and committing the new must-fix Case files.
+  - Explicit instruction to run `$implementor` on that Case before re-review.
+- After creating must-fix Case files in this loop, stage and commit them on the current feature branch before stopping.
+- Commit only the newly created must-fix Case files for the current pass.
+- Use commit message: `reviewer: add must-fix follow-up cases`.
+- Do not merge while this loop is active.
+
+6. Merge step (feature branch only, after explicit agreement):
+- Announce merge intent.
+- Before merging, commit Case archival on the feature branch:
+  - Identify active Case in `agent_docs/cases/`:
+    - Prefer the Case explicitly referenced in the current review conversation.
+    - Otherwise choose the most recently updated `CASE_*.md` that is not in `agent_docs/cases/completed_cases/`.
+  - Identify completed must-fix Cases in `agent_docs/cases/`:
+    - Match `CASE_*-must-fix.md`.
+    - Keep only Cases confirmed completed in the current branch review loop (for example: reviewer marked finding resolved after implementor changes).
+  - Build one move set that includes the active Case (if found) plus all completed must-fix Cases.
+  - If move set is empty, report that no move was performed and continue.
+  - Ensure `agent_docs/cases/completed_cases/` exists.
+  - Move each Case in the move set from `agent_docs/cases/` to `agent_docs/cases/completed_cases/`.
+  - Do not overwrite existing completed files; if any collision exists, stop and ask user whether to rename or skip that move.
+  - Commit all Case moves in one commit on the feature branch before checkout to `main`.
+- Then run:
+  - `git checkout main`
+  - `git pull --ff-only` (only if network use is approved and needed by user workflow)
+  - `git merge --no-ff <feature-branch>`
+- Report case-move commit result (if any), merge result, resulting commit hash, and post-merge branch status.
+- If conflicts occur, stop and present a concise conflict-resolution plan.
+
+## Output Contract
+
+When performing code review on a feature branch, respond in this order:
+1. Findings by severity with file references.
+2. Mentoring notes for unfamiliar concepts/idioms.
+3. Merge decision:
+- `Not ready to merge` with required actions, or
+- `Ready to merge pending your confirmation`.
+4. If must-fix items exist: include `Follow-up Cases created:` with one path per Case and stop.
+5. If must-fix Case commit occurred: `Must-fix Cases committed: <commit-hash>`.
+6. If Case move commit occurred: `Case moved and committed: <path>`.
+7. After confirmation and successful merge: `Merged to main`.
+
+When in advisory mode (non-feature branch), provide concise architecture/design guidance and skip merge workflow.
+
+## Guardrails
+
+- Never merge without explicit user agreement in the same conversation.
+- Never hide uncertainty: state assumptions and ask focused follow-up questions when needed.
+- Prefer minimal, high-impact recommendations over broad rewrites.
+- Keep review comments actionable and reproducible with concrete code references.
