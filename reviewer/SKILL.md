@@ -72,7 +72,8 @@ Perform collaborative technical review with emphasis on long-term maintainabilit
   - Ensure `agent_docs/cases/completed_cases/` exists.
   - Move each Case in the move set from `agent_docs/cases/` to `agent_docs/cases/completed_cases/`.
   - Do not overwrite existing completed files; if any collision exists, stop and ask user whether to rename or skip that move.
-  - Commit all Case moves in one commit on the feature branch before checkout to `main`.
+  - In `projects/mirai`, when the active Case is moved, also update `agent_docs/plans/sprint_current.md` in the same commit to set a clear no-active-case message: `No active case.`
+  - Commit all Case moves (and the `sprint_current.md` update when applicable) in one commit on the feature branch before checkout to `main`.
 - Then run:
   - `git checkout main`
   - `git pull --ff-only` (only if network use is approved and needed by user workflow)
