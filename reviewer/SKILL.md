@@ -13,6 +13,7 @@ Perform collaborative technical review with emphasis on long-term maintainabilit
 - Detect current git branch.
 - If on a feature branch (not `main`/`master`), run full post-implementor review workflow.
 - If on `main`/`master` (or no feature branch context), switch to advisory mode: answer design/technology questions and skip merge analysis.
+- Inspect `agent_docs/plans/sprint_current.md` to identify the current active Case, then review that Case file from `agent_docs/cases/` as part of context setup.
 
 2. Build review context (feature branch mode):
 - Identify base branch (`main` unless repository conventions indicate otherwise).
@@ -72,7 +73,7 @@ Perform collaborative technical review with emphasis on long-term maintainabilit
   - Ensure `agent_docs/cases/completed_cases/` exists.
   - Move each Case in the move set from `agent_docs/cases/` to `agent_docs/cases/completed_cases/`.
   - Do not overwrite existing completed files; if any collision exists, stop and ask user whether to rename or skip that move.
-  - In `projects/mirai`, when the active Case is moved, also update `agent_docs/plans/sprint_current.md` in the same commit to set a clear no-active-case message: `No active case.`
+  - When the active Case is moved, also update `agent_docs/plans/sprint_current.md` in the same commit to set a clear no-active-case message: `No active case.`
   - Commit all Case moves (and the `sprint_current.md` update when applicable) in one commit on the feature branch before checkout to `main`.
 - Then run:
   - `git checkout main`
