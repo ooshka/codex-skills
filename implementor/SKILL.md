@@ -28,8 +28,11 @@ description: Implement code changes from planner-generated Case files under agen
 7. Run tests per repository-root `agent_docs/testing/README.md`.
 8. Add or update the smallest useful tests for changed behavior.
 9. Update `agent_docs/testing/README.md` when new tests introduce or change testing methodology, conventions, or command patterns.
-10. Re-run targeted tests and report results plus any gaps.
-11. Commit changes:
+10. Before finalizing, evaluate whether repository-root `README.md` should change:
+- Update it when the Case changes user-facing behavior, setup steps, developer workflow commands, or core project structure/expectations.
+- Skip edits when no reader-visible guidance changed.
+11. Re-run targeted tests and report results plus any gaps.
+12. Commit changes:
 - Default to one commit per Case.
 - Use multiple commits only when it improves clarity for the Case (for example: implementation first, then tests/docs).
 
@@ -48,6 +51,7 @@ description: Implement code changes from planner-generated Case files under agen
 - Only if that file is missing, discover existing test commands from repo scripts/config and run the narrowest relevant suite.
 - For behavior changes, add minimal tests close to the affected code path.
 - If newly added tests introduce a new testing pattern, command, or methodology expectation, update `agent_docs/testing/README.md` accordingly.
+- If implementation changes what contributors/users need to know at repo level, update repository-root `README.md` in the same Case.
 - For non-behavioral refactors, run existing tests without adding new ones unless coverage is clearly missing for touched logic.
 - Prefer fast, targeted test runs first; run broader suites when required by the Case or repository rules.
 
