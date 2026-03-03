@@ -175,12 +175,32 @@ If uncertainty remains about which slice should be selected, ask for confirmatio
 
 ## Step 3 – Approach Outline
 
-For the selected slice:
-- Provide a brief overview of implementation steps
-- Describe the value added by this slice
-- If novel concepts or patterns are used, describe them briefly
+This step is mandatory in every planning cycle and must appear before Step 4.
+Do not skip or collapse this step into a one-liner.
 
-Keep this section concise.
+For the selected slice, include an `Approach Outline` section with all of the following:
+
+1. `Utility (Why this helps now)`
+- Describe the concrete user/workflow outcome this Case unlocks.
+- State the expected near-term impact on delivery speed, reliability, or risk.
+
+2. `Rationale (Why this approach)`
+- Explain why the chosen approach is preferred over at least one plausible alternative.
+- Call out key tradeoffs and assumptions.
+- Note constraints that shaped the decision (time, architecture, dependencies, repo conventions).
+
+3. `Implementation Shape (How it will be done)`
+- Provide 3-7 ordered implementation phases (not code-level tasks).
+- Name the primary files/modules/surfaces likely to change.
+- Identify integration points, data contracts, or interface boundaries affected.
+
+4. `Risk & Validation Preview`
+- List the top 1-3 failure risks/regressions this approach could introduce.
+- State how the Case will validate success (tests, checks, manual verification).
+
+Depth target:
+- 8-16 bullets total across the four subsections.
+- Keep concise but information-dense; optimize for user understanding and implementor handoff quality.
 
 ---
 
