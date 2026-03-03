@@ -5,6 +5,12 @@ created: <YYYY-MM-DD>
 
 # CASE: <Title>
 
+## Slice metadata
+- Type: <feature|hardening|refactor|docs>
+- User Value: <who benefits and how>
+- Why Now: <timing rationale and opportunity cost>
+- Risk if Deferred: <what gets worse if postponed>
+
 ## Goal
 <One sentence outcome written in user-visible terms.>
 

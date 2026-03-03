@@ -62,5 +62,6 @@ Use this checklist to keep reviews consistent and mentor-oriented.
 ## 8) Merge-Time Case Archival
 
 - Before merge, move the active Case and all completed `*-must-fix` Cases from `agent_docs/cases/` to `agent_docs/cases/completed/`.
+- When moving the active Case, remove matching active-Case entries from `agent_docs/plans/backlog.md` (match by Case file name, including markdown link targets).
 - Avoid overwriting files in `completed/`; if a name collision appears, stop and ask the user.
 - Commit Case moves on the feature branch before merging into `main`.

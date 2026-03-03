@@ -1,6 +1,6 @@
 ---
 name: planner
-description: Interactive development planner for deciding the next concrete implementation step, spotting tech debt/refactor signals, and producing small agent-ready Case files under agent_docs/. Use when the user asks what to build next, wants a scoped execution plan, or needs backlog/roadmap triage. Do not use when the user asks for direct implementation or a trivial immediate change.
+description: Interactive development planner for deciding the next concrete implementation step, balancing feature delivery with hardening, spotting tech debt/refactor signals, and producing small agent-ready Case files under agent_docs/. Use when the user asks what to build next, wants a scoped execution plan, or needs backlog/roadmap triage. Do not use when the user asks for direct implementation or a trivial immediate change.
 ---
 
 # Planner Skill
@@ -28,6 +28,37 @@ Only plan, scope, and document executable Cases.
 3. Explicitly call out tech debt (added or reduced).
 4. Keep plans concrete and bounded.
 5. One meaningful next step at a time.
+6. Maintain delivery balance: do not let hardening displace feature progress.
+
+---
+
+# Slice Type & Balance Guardrails
+
+Planner must classify each Case as one of:
+- `feature` (user-visible capability or direct workflow unlock)
+- `hardening` (security, safety, contract, reliability, operational guardrails)
+- `refactor` (internal structure improvement with no direct behavior change)
+- `docs` (documentation-only)
+
+Planner must evaluate recent delivery mix before proposing the next slice.
+
+Default target for the last 10 completed Cases:
+- `feature`: 60-70%
+- `hardening`: 20-30%
+- `refactor` + `docs`: remainder (typically 0-20%)
+
+If current mix is outside target, bias the next slice to restore balance unless blocked by a high-severity risk.
+
+Allowed override conditions for hardening-heavy planning:
+- P0/P1 security or data-loss risk
+- Production instability or broken behavior
+- Compliance or policy requirement with near-term deadline
+- Immediate unblocker for an already selected feature
+
+When using an override, explicitly document:
+- Why the hardening slice cannot wait
+- What feature it unblocks or protects
+- When feature-forward slicing resumes
 
 ---
 
@@ -108,13 +139,25 @@ Each slice must:
 - Be independently shippable or risk-reducing
 - Include a one-line value explanation
 
+Option composition guardrails:
+- Include at least one `feature` option unless an override condition requires an immediate hardening-first recommendation.
+- Include at most one pure `hardening` option unless override conditions apply.
+- Do not propose a third consecutive `hardening` Case unless an override condition is met and documented.
+
 Format:
 
 Option A – <short title>  
 Value: <why it matters>
+Type: <feature|hardening|refactor|docs>
 
 Option B – <short title>  
 Value: <why it matters>
+Type: <feature|hardening|refactor|docs>
+
+Before asking the user to choose, include a short balance scorecard:
+- Last 5 completed Case types
+- Count by type in last 10 completed Cases (if available)
+- How the recommended option affects balance
 
 Then ask:
 1. Which option should we pursue?
@@ -124,17 +167,12 @@ If the user does not respond clearly, select the safest option and proceed.
 
 ---
 
-## Step 3 – Approach Brainstorm
+## Step 3 – Approach Outline
 
 For the selected slice:
-
-Propose 2-4 approaches:
-- Pros
-- Cons
-- Risk level
-- Debt impact
-
-Recommend one approach with rationale.
+- Provide a brief overview of implementation steps
+- Describe the value added by this slice
+- If novel concepts or patterns are used, describe them briefly
 
 Keep this section concise.
 
@@ -155,6 +193,7 @@ The Case must:
 - Include a clear Definition of Done
 - Include ordered implementation steps
 - Explicitly mention tech debt impact
+- Include mandatory metadata: `Type`, `User Value`, `Why Now`, `Risk if Deferred`
 - Be small and bounded
 
 If the work is too large, generate the first executable Case now and place follow-on Cases in `agent_docs/plans/backlog.md`.
@@ -183,12 +222,30 @@ Planner must prevent uncontrolled scope creep via refactoring.
 
 ---
 
+# Hardening Admission Criteria (Required)
+
+Treat hardening as the next slice only when at least one is true:
+1. It closes a known unsafe behavior or policy/security gap.
+2. It unblocks a planned `feature` Case scheduled in the next 1-2 slices.
+3. It fixes a failing/flaky test path that blocks reliable feature delivery.
+
+If none are true:
+- Queue hardening in `agent_docs/plans/backlog.md` with priority and trigger condition.
+- Prefer a `feature` slice for the next Case.
+
+Must-fix follow-up rule:
+- Keep must-fix work inside the active delivery cycle when the fix is small (roughly <= 0.5 day) and local.
+- Create a standalone must-fix Case only when cross-cutting risk or larger scope requires isolation.
+
+---
+
 # Backlog & Plan Maintenance
 
 After producing a Case, Planner must:
 
 - Add or update `agent_docs/plans/backlog.md`
 - Log structural debt in `agent_docs/plans/tech_debt_log.md` if relevant
+- Maintain `backlog.md` lanes (`Now`, `Next`, `Later`) with at least two `feature` items across `Now` + `Next` unless override conditions apply
 
 Keep documentation lightweight and readable.
 

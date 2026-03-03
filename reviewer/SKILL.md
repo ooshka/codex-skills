@@ -74,7 +74,8 @@ Perform collaborative technical review with emphasis on long-term maintainabilit
   - Move each Case in the move set from `agent_docs/cases/` to `agent_docs/cases/completed_cases/`.
   - Do not overwrite existing completed files; if any collision exists, stop and ask user whether to rename or skip that move.
   - When the active Case is moved, also update `agent_docs/plans/sprint_current.md` in the same commit to set a clear no-active-case message: `No active case.`
-  - Commit all Case moves (and the `sprint_current.md` update when applicable) in one commit on the feature branch before checkout to `main`.
+  - When the active Case is moved, also update `agent_docs/plans/backlog.md` in the same commit to remove backlog entries that reference that active Case file name (including markdown link targets). If `backlog.md` is missing or no entry matches, continue and report that result.
+  - Commit all Case moves (plus `sprint_current.md` and `backlog.md` updates when applicable) in one commit on the feature branch before checkout to `main`.
 - Then run:
   - `git checkout main`
   - `git pull --ff-only` (only if network use is approved and needed by user workflow)
@@ -93,7 +94,8 @@ When performing code review on a feature branch, respond in this order:
 4. If must-fix items exist: include `Follow-up Cases created:` with one path per Case and stop.
 5. If must-fix Case commit occurred: `Must-fix Cases committed: <commit-hash>`.
 6. If Case move commit occurred: `Case moved and committed: <path>`.
-7. After confirmation and successful merge: `Merged to main`.
+7. If backlog removal occurred or was checked: `Backlog update: removed active Case entry` or `Backlog update: no matching active Case entry found`.
+8. After confirmation and successful merge: `Merged to main`.
 
 When in advisory mode (non-feature branch), provide concise architecture/design guidance and skip merge workflow.
 
