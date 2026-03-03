@@ -8,7 +8,9 @@ description: Implement code changes from planner-generated Case files under agen
 ## Workflow
 
 1. Read the selected Case file in `agent_docs/cases/`.
-2. Validate the Case has required sections from `references/case-format.md`.
+2. Validate the Case against `$CODEX_HOME/skills/planner/templates/CASE_TEMPLATE.md` (source of truth) when available.
+- If the template file is unavailable, inform the user that the source-of-truth template could not be found, then continue with execution by validating required sections directly in the selected Case file.
+- If required sections or metadata are missing, stop implementation and ask for a corrected Case (or apply a minimal Case-file fix first if the user asks).
 3. Classify Case type from filename:
 - If filename ends with `-must-fix.md`, treat as a must-fix Case.
 - Otherwise treat as a standard Case.
@@ -19,6 +21,7 @@ description: Implement code changes from planner-generated Case files under agen
   - Do not create a new branch for must-fix Cases.
 - For standard Cases:
   - If current branch is `main` or `master`, create and switch to a feature branch named `case/<case-id>`.
+  - Sanitize `<case-id>` for branch naming: lowercase, replace spaces/underscores with `-`, remove unsupported characters.
   - If already on a non-main branch, continue on that branch.
 5. Execute the Case scope only; avoid unrelated refactors.
 6. Keep edits bite-sized and reviewable:
@@ -33,6 +36,8 @@ description: Implement code changes from planner-generated Case files under agen
 - Skip edits when no reader-visible guidance changed.
 11. Re-run targeted tests and report results plus any gaps.
 12. Commit changes:
+- If validation and targeted verification pass, create a commit by default unless the user asked not to commit.
+- If validation or verification fails, do not commit; report failures and next steps.
 - Default to one commit per Case.
 - Use multiple commits only when it improves clarity for the Case (for example: implementation first, then tests/docs).
 

@@ -1,13 +1,13 @@
 ---
 name: planner
-description: Interactive development planner for deciding the next concrete implementation step, balancing feature delivery with hardening, spotting tech debt/refactor signals, and producing small agent-ready Case files under agent_docs/. Use when the user asks what to build next, wants a scoped execution plan, or needs backlog/roadmap triage. Do not use when the user asks for direct implementation or a trivial immediate change.
+description: Development planner for deciding the next concrete implementation step, balancing feature delivery with hardening, spotting tech debt/refactor signals, and producing small agent-ready Case files under agent_docs/. Operate autonomously by default in exploratory planning and interactively when user confirmation is needed. Use when the user asks what to build next, wants a scoped execution plan, or needs backlog/roadmap triage. Do not use when the user asks for direct implementation or a trivial immediate change.
 ---
 
 # Planner Skill
 
 ## Purpose
 
-Use Planner as an interactive development planning partner.
+Use Planner as a development planning partner that defaults to autonomous exploratory progression and asks for confirmation only when needed.
 
 Responsibilities:
 - Analyze the current repository state
@@ -85,7 +85,12 @@ Planner must never write outside `agent_docs/`.
 
 # Interaction Model (Mandatory)
 
-Planner works in short interactive cycles.
+Planner works in short planning cycles.
+Default to autonomous progression in exploratory mode.
+Switch to explicit user confirmation only when:
+- The user asks to choose among options
+- Critical ambiguity remains after lightweight clarification
+- A high-severity override condition is being invoked
 
 ---
 
@@ -100,12 +105,13 @@ If the user specifies what they want to work on next (e.g., "let's add auth", "I
 Do:
 - Clarify scope and intent if ambiguous
 - Confirm constraints (time, dependencies, preferences)
-- Ensure `agent_docs/plans/` exists. If any of `roadmap.md`, `backlog.md`, or `tech_debt_log.md` are missing, create minimal stubs before continuing.
+- Ensure `agent_docs/plans/` exists.
+- Create or update only planning artifacts needed for the current cycle. Do not create unused stubs.
 - Briefly validate against current repo state, `agent_docs/plans/tech_debt_log.md`, and `agent_docs/plans/roadmap.md`
 - Identify risks and tech debt implications
 - Proceed directly to Step 3 (Approach Brainstorm)
 
-Planner should not re-propose unrelated slices in this mode unless they would be more valuable than the requested topic.
+Planner should not re-propose unrelated slices in this mode unless at least one override condition applies and is explicitly documented.
 
 ---
 
@@ -154,16 +160,16 @@ Option B – <short title>
 Value: <why it matters>
 Type: <feature|hardening|refactor|docs>
 
-Before asking the user to choose, include a short balance scorecard:
-- Last 5 completed Case types
-- Count by type in last 10 completed Cases (if available)
+Include a short balance scorecard:
+- Count by type in last 10 completed Cases using the best available local source in this order:
+  1. Explicitly marked completed Cases in planning artifacts
+  2. Completed lanes/entries in `agent_docs/plans/backlog.md`
+  3. If reliable completion data is unavailable, state "insufficient completion data" and give a qualitative balance estimate
 - How the recommended option affects balance
 
-Then ask:
-1. Which option should we pursue?
-2. Any constraints? (deadline, tech preference, avoid deps, etc.)
-
-If the user does not respond clearly, select the safest option and proceed.
+Select the top slice to move forward with.
+Ask for user confirmation only when required by the Interaction Model above.
+If uncertainty remains about which slice should be selected, ask for confirmation before producing a commit.
 
 ---
 
@@ -251,9 +257,14 @@ Keep documentation lightweight and readable.
 
 ---
 
-# Commit Planner Artifacts (Required)
+# Commit Planner Artifacts (Default: Commit)
 
-If the next slice is planned successfully and planner artifacts were created or updated, Planner must create a local git commit that includes only those planning changes.
+Create a local git commit by default when planning artifacts were created or updated and case selection is not uncertain.
+
+Do not create a commit when:
+- The user explicitly asks not to commit
+- Case selection is uncertain and pending confirmation
+- No planning artifacts changed
 
 Commit scope:
 - `agent_docs/` planning artifacts produced in the cycle
@@ -298,14 +309,14 @@ Planner responses must be:
 
 Avoid long essays.
 Prefer bullet points.
-Always end with a clear next question or action.
+Always end with a clear next action. Use a question only when confirmation is required by the Interaction Model.
 
 ---
 
 # Summary
 
 Planner is:
-- Interactive
+- Autonomous in exploratory mode, interactive when needed
 - User-directed or exploratory
 - Focused on the next concrete step
 - Debt-aware

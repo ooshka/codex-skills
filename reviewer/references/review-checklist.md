@@ -54,14 +54,15 @@ Use this checklist to keep reviews consistent and mentor-oriented.
 
 - If must-fix findings exist, create one follow-up Case per finding in `agent_docs/cases/`.
 - Use filename pattern `CASE_<feature-branch-slug>-<finding-slug>-must-fix.md`.
-- Use `planner/templates/CASE_TEMPLATE.md` format.
+- Use `$CODEX_HOME/skills/planner/templates/CASE_TEMPLATE.md` format when available.
+- If the template is unavailable, inform the user and continue with the same required planner Case sections.
 - Keep each Case scope limited to one must-fix finding from the current review.
 - Include verification commands tied to that must-fix finding.
 - Instruct user to run `$implementor` on each Case, then re-run `$reviewer`.
 
 ## 8) Merge-Time Case Archival
 
-- Before merge, move the active Case and all completed `*-must-fix` Cases from `agent_docs/cases/` to `agent_docs/cases/completed/`.
+- Before merge, move the active Case and all completed `*-must-fix` Cases from `agent_docs/cases/` to `agent_docs/cases/completed_cases/`.
 - When moving the active Case, remove matching active-Case entries from `agent_docs/plans/backlog.md` (match by Case file name, including markdown link targets).
-- Avoid overwriting files in `completed/`; if a name collision appears, stop and ask the user.
+- Avoid overwriting files in `completed_cases/`; if a name collision appears, stop and ask the user.
 - Commit Case moves on the feature branch before merging into `main`.

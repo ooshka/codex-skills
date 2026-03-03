@@ -14,6 +14,7 @@ Perform collaborative technical review with emphasis on long-term maintainabilit
 - If on a feature branch (not `main`/`master`), run full post-implementor review workflow.
 - If on `main`/`master` (or no feature branch context), switch to advisory mode: answer design/technology questions and skip merge analysis.
 - Inspect `agent_docs/plans/sprint_current.md` to identify the current active Case, then review that Case file from `agent_docs/cases/` as part of context setup.
+- If `agent_docs/plans/sprint_current.md` is missing or does not identify an active Case, continue by preferring the Case explicitly referenced in the review conversation; otherwise use the most recently updated `CASE_*.md` not already under `agent_docs/cases/completed_cases/`.
 
 2. Build review context (feature branch mode):
 - Identify base branch (`main` unless repository conventions indicate otherwise).
@@ -41,7 +42,8 @@ Perform collaborative technical review with emphasis on long-term maintainabilit
 5. Must-fix remediation loop (feature branch mode):
 - Trigger only when one or more must-fix findings exist.
 - Create one new Case file per must-fix finding under `agent_docs/cases/` for the current review pass.
-- Use `planner/templates/CASE_TEMPLATE.md` structure and required sections.
+- Use `$CODEX_HOME/skills/planner/templates/CASE_TEMPLATE.md` structure and required sections when available.
+- If the template is unavailable, inform the user and continue by creating a Case that includes all required sections from the planner template format.
 - Name each file as `CASE_<feature-branch-slug>-<finding-slug>-must-fix.md` (normalize to lowercase hyphen-case).
 - Fill the Case with:
   - Goal: resolve one specific must-fix finding from this review.
@@ -93,7 +95,7 @@ When performing code review on a feature branch, respond in this order:
 - `Ready to merge pending your confirmation`.
 4. If must-fix items exist: include `Follow-up Cases created:` with one path per Case and stop.
 5. If must-fix Case commit occurred: `Must-fix Cases committed: <commit-hash>`.
-6. If Case move commit occurred: `Case moved and committed: <path>`.
+6. If Case move commit occurred: `Cases moved and committed: <path1>, <path2>, ...`.
 7. If backlog removal occurred or was checked: `Backlog update: removed active Case entry` or `Backlog update: no matching active Case entry found`.
 8. After confirmation and successful merge: `Merged to main`.
 
