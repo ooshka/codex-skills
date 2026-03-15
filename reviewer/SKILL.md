@@ -38,6 +38,7 @@ Perform collaborative technical review with emphasis on long-term maintainabilit
 4. Drive collaborative decision:
 - If blockers exist, create a follow-up Case for `$implementor` and stop before merge.
 - If no blockers remain, explicitly ask for final user confirmation to merge.
+- Before calling the change merge-ready, state that merge execution will include active Case archival and `agent_docs/plans/backlog.md` cleanup.
 
 5. Must-fix remediation loop (feature branch mode):
 - Trigger only when one or more must-fix findings exist.
@@ -63,7 +64,7 @@ Perform collaborative technical review with emphasis on long-term maintainabilit
 
 6. Merge step (feature branch only, after explicit agreement):
 - Announce merge intent.
-- Before merging, commit Case archival on the feature branch:
+- Before merging, complete and commit pre-merge project hygiene on the feature branch:
   - Identify active Case in `agent_docs/cases/`:
     - Prefer the Case explicitly referenced in the current review conversation.
     - Otherwise choose the most recently updated `CASE_*.md` that is not in `agent_docs/cases/completed_cases/`.
@@ -71,18 +72,21 @@ Perform collaborative technical review with emphasis on long-term maintainabilit
     - Match `CASE_*-must-fix.md`.
     - Keep only Cases confirmed completed in the current branch review loop (for example: reviewer marked finding resolved after implementor changes).
   - Build one move set that includes the active Case (if found) plus all completed must-fix Cases.
-  - If move set is empty, report that no move was performed and continue.
+  - Treat `agent_docs/plans/backlog.md` update as a required pre-merge check whenever an active Case was identified, even if the file is missing or no matching entry exists.
+  - If move set is empty, report that no Case move was performed and continue with the backlog check result.
   - Ensure `agent_docs/cases/completed_cases/` exists.
   - Move each Case in the move set from `agent_docs/cases/` to `agent_docs/cases/completed_cases/`.
   - Do not overwrite existing completed files; if any collision exists, stop and ask user whether to rename or skip that move.
-  - When the active Case is moved, also update `agent_docs/plans/sprint_current.md` in the same commit to set a clear no-active-case message: `No active case.`
-  - When the active Case is moved, also update `agent_docs/plans/backlog.md` in the same commit to remove backlog entries that reference that active Case file name (including markdown link targets). If `backlog.md` is missing or no entry matches, continue and report that result.
-  - Commit all Case moves (plus `sprint_current.md` and `backlog.md` updates when applicable) in one commit on the feature branch before checkout to `main`.
+  - If an active Case was identified, update `agent_docs/plans/sprint_current.md` in the same commit to set a clear no-active-case message: `No active case.`
+  - If an active Case was identified, inspect `agent_docs/plans/backlog.md` before merge and remove every entry that references that active Case file name, including markdown link targets and plain-text mentions.
+  - If `agent_docs/plans/backlog.md` is missing, say so explicitly in the review output and still treat the check as completed.
+  - If `agent_docs/plans/backlog.md` exists but no entry matches, say so explicitly in the review output and still treat the check as completed.
+  - Commit all Case moves plus any `sprint_current.md` and `backlog.md` updates in one commit on the feature branch before checkout to `main`.
 - Then run:
   - `git checkout main`
   - `git pull --ff-only` (only if network use is approved and needed by user workflow)
   - `git merge --no-ff <feature-branch>`
-- Report case-move commit result (if any), merge result, resulting commit hash, and post-merge branch status.
+- Report pre-merge hygiene result, case-move commit result (if any), backlog check result, merge result, resulting commit hash, and post-merge branch status.
 - If conflicts occur, stop and present a concise conflict-resolution plan.
 
 ## Output Contract
@@ -92,11 +96,11 @@ When performing code review on a feature branch, respond in this order:
 2. Mentoring notes for unfamiliar concepts/idioms.
 3. Merge decision:
 - `Not ready to merge` with required actions, or
-- `Ready to merge pending your confirmation`.
+- `Ready to merge pending your confirmation` and note that merge execution includes Case archival plus explicit `backlog.md` cleanup/checking.
 4. If must-fix items exist: include `Follow-up Cases created:` with one path per Case and stop.
 5. If must-fix Case commit occurred: `Must-fix Cases committed: <commit-hash>`.
 6. If Case move commit occurred: `Cases moved and committed: <path1>, <path2>, ...`.
-7. If backlog removal occurred or was checked: `Backlog update: removed active Case entry` or `Backlog update: no matching active Case entry found`.
+7. Always include one backlog status line during merge execution: `Backlog update: removed active Case entry`, `Backlog update: no matching active Case entry found`, or `Backlog update: backlog.md missing`.
 8. After confirmation and successful merge: `Merged to main`.
 
 When in advisory mode (non-feature branch), provide concise architecture/design guidance and skip merge workflow.

@@ -46,6 +46,7 @@ Use this checklist to keep reviews consistent and mentor-oriented.
 ## 6) Merge Readiness Gate
 
 - Merge-ready only when no must-fix findings remain.
+- State that final merge execution includes Case archival and an explicit `agent_docs/plans/backlog.md` cleanup/check before any merge commands run.
 - Ask for explicit user confirmation before merge commands.
 - If merge-ready, provide a short final statement:
   - "This looks ready to merge."
@@ -63,6 +64,8 @@ Use this checklist to keep reviews consistent and mentor-oriented.
 ## 8) Merge-Time Case Archival
 
 - Before merge, move the active Case and all completed `*-must-fix` Cases from `agent_docs/cases/` to `agent_docs/cases/completed_cases/`.
-- When moving the active Case, remove matching active-Case entries from `agent_docs/plans/backlog.md` (match by Case file name, including markdown link targets).
+- Treat `agent_docs/plans/backlog.md` review as a required pre-merge check whenever an active Case exists.
+- When moving the active Case, remove matching active-Case entries from `agent_docs/plans/backlog.md` (match by Case file name, including markdown link targets and plain-text mentions).
+- If `backlog.md` is missing or no entry matches, report that explicitly before merge and continue.
 - Avoid overwriting files in `completed_cases/`; if a name collision appears, stop and ask the user.
-- Commit Case moves on the feature branch before merging into `main`.
+- Commit Case moves plus any `sprint_current.md` and `backlog.md` updates on the feature branch before merging into `main`.
