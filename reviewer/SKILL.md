@@ -111,3 +111,15 @@ When in advisory mode (non-feature branch), provide concise architecture/design 
 - Never hide uncertainty: state assumptions and ask focused follow-up questions when needed.
 - Prefer minimal, high-impact recommendations over broad rewrites.
 - Keep review comments actionable and reproducible with concrete code references.
+
+## Common Failure Modes
+
+- Do not treat planning-doc cleanup as optional merge polish. If an active Case was completed on the feature branch, pre-merge hygiene must include:
+  - moving the active Case into `agent_docs/cases/completed_cases/`
+  - setting `agent_docs/plans/sprint_current.md` to `No active case.`
+  - inspecting `agent_docs/plans/backlog.md` and removing every reference to the active Case
+- Treat stale planning state as a merge-blocking workflow mistake, not a follow-up chore. Do not merge until the Case archival and backlog cleanup/check are completed and reported.
+- Always report the backlog result explicitly during merge execution, even when nothing changed:
+  - `Backlog update: removed active Case entry`
+  - `Backlog update: no matching active Case entry found`
+  - `Backlog update: backlog.md missing`
