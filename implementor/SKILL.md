@@ -1,6 +1,6 @@
 ---
 name: implementor
-description: Implement code changes from planner-generated Case files under agent_docs/cases/. Use when a user wants direct implementation of an existing CASE file, including small and reviewable code edits, running project tests using agent_docs/testing/README.md guidance, adding minimal new tests when behavior changes, and updating agent_docs/testing/README.md when testing methodology or patterns change. For reviewer follow-up files ending in `-must-fix.md`, implement on the current feature branch under review instead of creating a new branch.
+description: Implement code changes from planner-generated Case files under agent_docs/cases/. Use only when the user explicitly asks for `$implementor`, explicitly asks to use the implementor skill by name, or explicitly asks to execute an existing planner/reviewer Case with this skill. Do not use for ordinary coding requests unless the user specifically invokes this skill.
 ---
 
 # Implementor

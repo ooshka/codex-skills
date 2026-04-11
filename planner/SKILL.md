@@ -1,6 +1,6 @@
 ---
 name: planner
-description: Development planner for deciding the next concrete implementation step, balancing feature delivery with hardening, spotting tech debt/refactor signals, and producing small agent-ready Case files under agent_docs/. Operate autonomously by default in exploratory planning and interactively when user confirmation is needed. Use when the user asks what to build next, wants a scoped execution plan, or needs backlog/roadmap triage. Do not use when the user asks for direct implementation or a trivial immediate change.
+description: Development planner for deciding the next concrete implementation step, balancing feature delivery with hardening, spotting tech debt/refactor signals, and producing small agent-ready Case files under agent_docs/. Use only when the user explicitly asks for `$planner`, explicitly asks to use the planner skill by name, or explicitly asks for planner-driven Case generation in this workflow. Do not use for generic planning questions unless the user specifically invokes this skill.
 ---
 
 # Planner Skill

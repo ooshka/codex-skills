@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Collaboratively review code quality with a mentoring posture, focused on architecture, design patterns, language idioms, code smells, and tech debt. Use after `$implementor` completes feature-branch implementation to assess merge readiness, request focused follow-up fixes, and perform local branch merge to `main` only after explicit user agreement. Also use on non-feature branches for general repository design or technology guidance without change-diff merge steps.
+description: Collaboratively review code quality with a mentoring posture, focused on architecture, design patterns, language idioms, code smells, and tech debt. Use only when the user explicitly asks for `$reviewer`, explicitly asks to use the reviewer skill by name, or explicitly asks for this skill's post-implementor review workflow. Do not use for ordinary review or design-advice requests unless the user specifically invokes this skill.
 ---
 
 # Reviewer
