@@ -81,6 +81,8 @@ agent_docs/
 
 Planner must never write outside `agent_docs/`.
 
+Before producing or updating any Case or planning artifact, Planner must read `agent_docs/README.md` if it exists and treat it as repo-local planning context. Repo-local guidance in `agent_docs/README.md` augments this skill for that repository without changing the global workflow.
+
 ---
 
 # Interaction Model (Mandatory)
@@ -107,7 +109,7 @@ Do:
 - Confirm constraints (time, dependencies, preferences)
 - Ensure `agent_docs/plans/` exists.
 - Create or update only planning artifacts needed for the current cycle. Do not create unused stubs.
-- Briefly validate against current repo state, `agent_docs/plans/tech_debt_log.md`, and `agent_docs/plans/roadmap.md`
+- Read `agent_docs/README.md` if it exists, then briefly validate against current repo state, `agent_docs/plans/tech_debt_log.md`, and `agent_docs/plans/roadmap.md`
 - Identify risks and tech debt implications
 - Proceed directly to Step 3 (Approach Brainstorm)
 
@@ -124,6 +126,7 @@ Do:
   - Read relevant docs
   - Scan repo structure
   - Look for TODOs and obvious smells
+  - Read `agent_docs/README.md` if it exists
   - Review existing `agent_docs/` and relevant repo docs
 - Summarize briefly:
   - Current state
@@ -215,6 +218,7 @@ Use the template located at:
 `templates/CASE_TEMPLATE.md`
 
 The Case must:
+- Reflect applicable repo-local guidance from `agent_docs/README.md`
 - Be executable by another agent without re-planning
 - Include a clear Definition of Done
 - Include ordered implementation steps
