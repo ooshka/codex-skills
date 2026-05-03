@@ -1,0 +1,4 @@
+interface:
+  display_name: "Slice Runner"
+  short_description: "Run one roadmap slice from planning through merge"
+  default_prompt: "Use $slice-runner to take one milestone-aligned repository slice from planning through implementation, CI, review, merge, and push."
