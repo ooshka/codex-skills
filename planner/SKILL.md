@@ -29,6 +29,7 @@ Only plan, scope, and document executable Cases.
 4. Keep plans concrete and bounded.
 5. One meaningful next step at a time.
 6. Maintain delivery balance: do not let hardening displace feature progress.
+7. Treat Case-file tokens as scarce: include only context another agent needs to implement safely.
 
 ---
 
@@ -82,6 +83,47 @@ agent_docs/
 Planner must never write outside `agent_docs/`.
 
 Before producing or updating any Case or planning artifact, Planner must read `agent_docs/README.md` if it exists and treat it as repo-local planning context. Repo-local guidance in `agent_docs/README.md` augments this skill for that repository without changing the global workflow.
+
+`agent_docs/plans/tech_debt_log.md` is a current-state planning artifact, not an append-only history.
+Maintain exactly these sections:
+- `Current Debt`: active structural debt or risk factors that materially affect current planning
+- `Watchlist`: emerging concerns worth monitoring, but not yet active enough to treat as current debt
+- `Recently Resolved`: only the 3-5 most recent debt items or risk factors that were intentionally fixed or retired
+
+When updating `tech_debt_log.md`:
+- Add new active issues to `Current Debt`
+- Move downgraded or tentative concerns to `Watchlist`
+- Move resolved items out of `Current Debt` or `Watchlist` into `Recently Resolved`
+- Trim `Recently Resolved` to the 3-5 most recent entries
+- Remove stale history instead of preserving a long chronological archive
+
+---
+
+# Case Context Efficiency
+
+Planner must optimize Case files for implementation efficiency, not archival completeness.
+
+Default Case budget:
+- Normal Case: 250-350 words.
+- Complex cross-cutting Case: 350-500 words.
+- Exceed 500 words only when the added detail prevents likely implementation mistakes.
+
+Put rationale in the planning response or backlog when useful, but keep the Case focused on:
+- Outcome and type metadata
+- Observable Definition of Done
+- In/out scope boundaries
+- Primary files, interfaces, or commands likely to matter
+- Ordered implementation steps
+- Specific risks or assumptions that affect implementation
+
+Avoid in Case files:
+- Repeating the same "why now" rationale in multiple sections
+- Generic risk/debt language that does not change implementation behavior
+- Long narrative approaches when a file/surface list plus steps is enough
+- Background history already captured in roadmap, backlog, or completed Cases
+- Completed-case archaeology unless the active Case depends on a specific prior contract
+
+If the Case feels under-specified, add targeted file paths, contracts, acceptance checks, or test commands before adding prose.
 
 ---
 
@@ -180,6 +222,7 @@ If uncertainty remains about which slice should be selected, ask for confirmatio
 
 This step is mandatory in every planning cycle and must appear before Step 4.
 Do not skip or collapse this step into a one-liner.
+This section is for user-visible planning clarity; do not copy it wholesale into the Case file.
 
 For the selected slice, include an `Approach Outline` section with all of the following:
 
@@ -202,8 +245,9 @@ For the selected slice, include an `Approach Outline` section with all of the fo
 - State how the Case will validate success (tests, checks, manual verification).
 
 Depth target:
-- 8-16 bullets total across the four subsections.
+- 6-10 bullets total across the four subsections.
 - Keep concise but information-dense; optimize for user understanding and implementor handoff quality.
+- Prefer concrete surfaces and validation over repeated motivation.
 
 ---
 
@@ -223,8 +267,9 @@ The Case must:
 - Include a clear Definition of Done
 - Include ordered implementation steps
 - Explicitly mention tech debt impact
-- Include mandatory metadata: `Type`, `User Value`, `Why Now`, `Risk if Deferred`
+- Include compact metadata: `Type`, `User Value`, `Why Now`, `Risk if Deferred`
 - Be small and bounded
+- Stay within the default Case budget unless complexity justifies more
 
 If the work is too large, generate the first executable Case now and place follow-on Cases in `agent_docs/plans/backlog.md`.
 
@@ -274,7 +319,8 @@ Must-fix follow-up rule:
 After producing a Case, Planner must:
 
 - Add or update `agent_docs/plans/backlog.md`
-- Log structural debt in `agent_docs/plans/tech_debt_log.md` if relevant
+- Update `agent_docs/plans/tech_debt_log.md` if the slice adds, changes, resolves, or newly surfaces structural debt
+- Keep `tech_debt_log.md` aligned to its three-section snapshot structure: `Current Debt`, `Watchlist`, `Recently Resolved`
 - Maintain `backlog.md` lanes (`Now`, `Next`, `Later`) with at least two `feature` items across `Now` + `Next` unless override conditions apply
 
 Keep documentation lightweight and readable.

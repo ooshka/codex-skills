@@ -5,19 +5,14 @@ created: <YYYY-MM-DD>
 
 # CASE: <Title>
 
-## Slice metadata
+## Context
 - Type: <feature|hardening|refactor|docs>
-- User Value: <who benefits and how>
-- Why Now: <timing rationale and opportunity cost>
-- Risk if Deferred: <what gets worse if postponed>
+- User value: <who benefits and how, one line>
+- Why now: <timing/unblocker, one line>
+- Risk if deferred: <specific consequence, one line>
 
 ## Goal
 <One sentence outcome written in user-visible terms.>
-
-## Why this next
-- Value: <why it matters now>
-- Dependency/Risk: <what it unlocks or derisks>
-- Tech debt note: <if this is cleanup, say so; if it adds debt, call it out>
 
 ## Definition of Done
 - [ ] <observable result 1>
@@ -25,15 +20,12 @@ created: <YYYY-MM-DD>
 - [ ] Tests/verification: <command or manual check>
 
 ## Scope
-**In**
-- <bullet>
-- <bullet>
+- In: <specific files/surfaces/behavior included>
+- Out: <nearest tempting expansion explicitly excluded>
 
-**Out**
-- <bullet>
-
-## Proposed approach
-<5–10 lines max. Mention key files/components to touch.>
+## Implementation Notes
+- Touch likely: <files/modules/interfaces likely to change>
+- Approach: <2-4 concise bullets or short lines; avoid restating Context>
 
 ## Steps (agent-executable)
 1. <small step>
@@ -41,10 +33,9 @@ created: <YYYY-MM-DD>
 3. <small step>
 4. <small step>
 
-## Risks / Tech debt / Refactor signals
-- Risk: <what could go wrong> → Mitigation: <how to reduce>
-- Debt: <what we’re accruing or paying down>
-- Refactor suggestion (if any): <pattern/cleanup to consider, not required unless DoD depends on it>
+## Risks / Debt
+- Risk: <specific implementation risk> -> Mitigation: <specific check/design choice>
+- Debt impact: <paying down, avoiding, or knowingly adding>
 
 ## Notes / Open questions
-- <question or assumption>
+- <only assumptions/questions that could change implementation>
