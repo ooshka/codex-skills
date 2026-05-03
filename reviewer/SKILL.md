@@ -13,8 +13,13 @@ Perform collaborative technical review with emphasis on long-term maintainabilit
 - Detect current git branch.
 - If on a feature branch (not `main`/`master`), run full post-implementor review workflow.
 - If on `main`/`master` (or no feature branch context), switch to advisory mode: answer design/technology questions and skip merge analysis.
-- Inspect `agent_docs/plans/sprint_current.md` to identify the current active Case, then review that Case file from `agent_docs/cases/` as part of context setup.
-- If `agent_docs/plans/sprint_current.md` is missing or does not identify an active Case, continue by preferring the Case explicitly referenced in the review conversation; otherwise use the most recently updated `CASE_*.md` not already under `agent_docs/cases/completed_cases/`.
+- Identify the active Case from `agent_docs/cases/`:
+  - Prefer the Case explicitly referenced in the current review conversation.
+  - Otherwise inspect `agent_docs/cases/CASE_*.md` excluding `agent_docs/cases/completed_cases/`.
+  - If exactly one normal Case exists, treat it as active.
+  - If multiple Cases exist, prefer one whose slug matches the current branch; otherwise ask the user which Case is active.
+  - Ignore reviewer-created `CASE_*-must-fix.md` files when identifying the original active Case unless the review is specifically for a must-fix follow-up branch.
+- Review the active Case file as part of context setup when one is identified.
 
 2. Build review context (feature branch mode):
 - Identify base branch (`main` unless repository conventions indicate otherwise).
@@ -67,7 +72,10 @@ Perform collaborative technical review with emphasis on long-term maintainabilit
 - Before merging, complete and commit pre-merge project hygiene on the feature branch:
   - Identify active Case in `agent_docs/cases/`:
     - Prefer the Case explicitly referenced in the current review conversation.
-    - Otherwise choose the most recently updated `CASE_*.md` that is not in `agent_docs/cases/completed_cases/`.
+    - Otherwise inspect `agent_docs/cases/CASE_*.md` excluding `agent_docs/cases/completed_cases/`.
+    - If exactly one normal Case exists, use it.
+    - If multiple normal Cases exist, prefer one whose slug matches the current branch; otherwise stop and ask which Case to archive.
+    - Do not treat completed_cases files as active.
   - Identify completed must-fix Cases in `agent_docs/cases/`:
     - Match `CASE_*-must-fix.md`.
     - Keep only Cases confirmed completed in the current branch review loop (for example: reviewer marked finding resolved after implementor changes).
@@ -77,11 +85,10 @@ Perform collaborative technical review with emphasis on long-term maintainabilit
   - Ensure `agent_docs/cases/completed_cases/` exists.
   - Move each Case in the move set from `agent_docs/cases/` to `agent_docs/cases/completed_cases/`.
   - Do not overwrite existing completed files; if any collision exists, stop and ask user whether to rename or skip that move.
-  - If an active Case was identified, update `agent_docs/plans/sprint_current.md` in the same commit to set a clear no-active-case message: `No active case.`
   - If an active Case was identified, inspect `agent_docs/plans/backlog.md` before merge and remove every entry that references that active Case file name, including markdown link targets and plain-text mentions.
   - If `agent_docs/plans/backlog.md` is missing, say so explicitly in the review output and still treat the check as completed.
   - If `agent_docs/plans/backlog.md` exists but no entry matches, say so explicitly in the review output and still treat the check as completed.
-  - Commit all Case moves plus any `sprint_current.md` and `backlog.md` updates in one commit on the feature branch before checkout to `main`.
+  - Commit all Case moves plus any `backlog.md` updates in one commit on the feature branch before checkout to `main`.
 - Then run:
   - `git checkout main`
   - `git pull --ff-only` (only if network use is approved and needed by user workflow)
@@ -116,7 +123,6 @@ When in advisory mode (non-feature branch), provide concise architecture/design 
 
 - Do not treat planning-doc cleanup as optional merge polish. If an active Case was completed on the feature branch, pre-merge hygiene must include:
   - moving the active Case into `agent_docs/cases/completed_cases/`
-  - setting `agent_docs/plans/sprint_current.md` to `No active case.`
   - inspecting `agent_docs/plans/backlog.md` and removing every reference to the active Case
 - Treat stale planning state as a merge-blocking workflow mistake, not a follow-up chore. Do not merge until the Case archival and backlog cleanup/check are completed and reported.
 - Always report the backlog result explicitly during merge execution, even when nothing changed:

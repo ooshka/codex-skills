@@ -68,4 +68,4 @@ Use this checklist to keep reviews consistent and mentor-oriented.
 - When moving the active Case, remove matching active-Case entries from `agent_docs/plans/backlog.md` (match by Case file name, including markdown link targets and plain-text mentions).
 - If `backlog.md` is missing or no entry matches, report that explicitly before merge and continue.
 - Avoid overwriting files in `completed_cases/`; if a name collision appears, stop and ask the user.
-- Commit Case moves plus any `sprint_current.md` and `backlog.md` updates on the feature branch before merging into `main`.
+- Commit Case moves plus any `backlog.md` updates on the feature branch before merging into `main`.

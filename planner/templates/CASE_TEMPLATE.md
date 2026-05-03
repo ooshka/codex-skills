@@ -7,6 +7,7 @@ created: <YYYY-MM-DD>
 
 ## Context
 - Type: <feature|hardening|refactor|docs>
+- Milestone: <roadmap milestone advanced>
 - User value: <who benefits and how, one line>
 - Why now: <timing/unblocker, one line>
 - Risk if deferred: <specific consequence, one line>

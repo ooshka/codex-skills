@@ -127,6 +127,38 @@ If the Case feels under-specified, add targeted file paths, contracts, acceptanc
 
 ---
 
+# Roadmap Milestone Alignment
+
+Treat `agent_docs/plans/roadmap.md` as the primary planning anchor when it exists.
+
+Before selecting or creating a Case:
+- Identify the roadmap `Current Milestone`.
+- Read its exit criteria and decide which unchecked gate the next Case should advance.
+- Prefer feature slices that move the current milestone toward completion over locally tidy hardening work.
+- Allow hardening only when it protects, unblocks, or verifies a current-milestone gate, or when the hardening admission criteria below apply.
+- If a proposed Case does not map to a roadmap milestone, either reframe it, put it in backlog with a trigger condition, or explicitly state why it is an exception.
+
+Every Case must include one compact `Milestone: <name>` line in its Context section. Use `Milestone: none - <reason>` only for exceptional maintenance that cannot honestly map to the roadmap.
+
+When maintaining `agent_docs/plans/backlog.md`, keep `Now` and top `Next` items aligned with the current milestone's exit criteria before adding unrelated future work.
+
+---
+
+# Active Case Detection
+
+Treat non-archived Case files as the source of truth for active development.
+
+Before creating a new Case:
+- Inspect `agent_docs/cases/CASE_*.md` excluding `agent_docs/cases/completed_cases/`.
+- If no active Case exists, proceed normally.
+- If exactly one active Case exists, read it and decide whether planning should update that Case, defer until it is complete, or create a new Case only because the user explicitly asked for parallel work.
+- If multiple active Cases exist, do not create another normal Case until you identify which is active; prefer branch-name or user-mentioned Case matches, otherwise ask the user to choose.
+- Reviewer-created `*-must-fix.md` follow-up Cases are allowed alongside the original active Case and should not be treated as ordinary competing roadmap Cases.
+
+When a normal active Case already exists, avoid creating another Case by default. Prefer updating `backlog.md` or roadmap notes unless the user explicitly requests a new parallel Case or the existing Case is stale/unrelated and you explain that judgment.
+
+---
+
 # Interaction Model (Mandatory)
 
 Planner works in short planning cycles.
@@ -152,6 +184,7 @@ Do:
 - Ensure `agent_docs/plans/` exists.
 - Create or update only planning artifacts needed for the current cycle. Do not create unused stubs.
 - Read `agent_docs/README.md` if it exists, then briefly validate against current repo state, `agent_docs/plans/tech_debt_log.md`, and `agent_docs/plans/roadmap.md`
+- Name the roadmap milestone the requested work advances, or flag that it is outside the roadmap
 - Identify risks and tech debt implications
 - Proceed directly to Step 3 (Approach Brainstorm)
 
@@ -189,6 +222,7 @@ Each slice must:
 - Be 0.5–2 days of work (solo baseline)
 - Be independently shippable or risk-reducing
 - Include a one-line value explanation
+- Name the roadmap milestone it advances
 
 Option composition guardrails:
 - Include at least one `feature` option unless an override condition requires an immediate hardening-first recommendation.
@@ -200,10 +234,12 @@ Format:
 Option A – <short title>  
 Value: <why it matters>
 Type: <feature|hardening|refactor|docs>
+Milestone: <roadmap milestone>
 
 Option B – <short title>  
 Value: <why it matters>
 Type: <feature|hardening|refactor|docs>
+Milestone: <roadmap milestone>
 
 Include a short balance scorecard:
 - Count by type in last 10 completed Cases using the best available local source in this order:
@@ -267,7 +303,7 @@ The Case must:
 - Include a clear Definition of Done
 - Include ordered implementation steps
 - Explicitly mention tech debt impact
-- Include compact metadata: `Type`, `User Value`, `Why Now`, `Risk if Deferred`
+- Include compact metadata: `Type`, `Milestone`, `User Value`, `Why Now`, `Risk if Deferred`
 - Be small and bounded
 - Stay within the default Case budget unless complexity justifies more
 
@@ -322,6 +358,7 @@ After producing a Case, Planner must:
 - Update `agent_docs/plans/tech_debt_log.md` if the slice adds, changes, resolves, or newly surfaces structural debt
 - Keep `tech_debt_log.md` aligned to its three-section snapshot structure: `Current Debt`, `Watchlist`, `Recently Resolved`
 - Maintain `backlog.md` lanes (`Now`, `Next`, `Later`) with at least two `feature` items across `Now` + `Next` unless override conditions apply
+- Keep `backlog.md` sequencing aligned to the roadmap `Current Milestone` and its exit criteria
 
 Keep documentation lightweight and readable.
 
