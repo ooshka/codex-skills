@@ -131,12 +131,16 @@ If the Case feels under-specified, add targeted file paths, contracts, acceptanc
 
 Treat `agent_docs/plans/roadmap.md` as the primary planning anchor when it exists.
 
+Use `templates/ROADMAP_TEMPLATE.md` as the roadmap format reference.
+When creating or repairing `agent_docs/plans/roadmap.md`, model it on that template.
+
 Before selecting or creating a Case:
 - Identify the roadmap `Current Milestone`.
 - Read its exit criteria and decide which unchecked gate the next Case should advance.
 - Prefer feature slices that move the current milestone toward completion over locally tidy hardening work.
 - Allow hardening only when it protects, unblocks, or verifies a current-milestone gate, or when the hardening admission criteria below apply.
 - If a proposed Case does not map to a roadmap milestone, either reframe it, put it in backlog with a trigger condition, or explicitly state why it is an exception.
+- If the roadmap is missing required structure, repair it using the template or create a planning task to repair it before relying on it for sequencing.
 
 Every Case must include one compact `Milestone: <name>` line in its Context section. Use `Milestone: none - <reason>` only for exceptional maintenance that cannot honestly map to the roadmap.
 
