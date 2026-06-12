@@ -1,0 +1,25 @@
+{
+  "_comment": "Allowlists for sandboxed worktrees created by the `worktree` skill. EDIT THIS FILE to change what the sandboxed agent can reach/write. 'network' = hostnames the agent may reach (the sandbox denies all network by default; there is no '*' wildcard, but subdomain wildcards like '*.kardium.local' are allowed). 'deny' = hostnames explicitly blocked even if an allow entry would otherwise match (defense-in-depth). 'write' = paths outside the worktree the agent may write to (~ = home). 'env' = environment variables exported into the sandboxed session (~ in values is expanded to an absolute path at render time). The worktree itself and the repo's shared .git are always added automatically. POLICY: background/unattended worktree agents get NO MKS access (neither production kmks.kardium.local nor staging kmksstaging.kardium.local) — both are explicitly denied. Writing to any MKS environment is reserved for interactive agents with a human present. CREDENTIALS: the k1maven01 / mavenserver.kardium.com Nexus repos allow ANONYMOUS READ; the stored ~/.gradle/gradle.properties credentials are for writes/deploys only (and have been stale). We deliberately do NOT grant write to ~/.gradle and point GRADLE_USER_HOME at a dedicated creds-free home (~/.gradle-sandbox) so the agent never reads or injects those credentials.",
+
+  "network": [
+    "k1maven01",
+    "mavenserver.kardium.com",
+    "services.gradle.org",
+    "github.com"
+  ],
+
+  "deny": [
+    "kmks.kardium.local",
+    "kmksstaging.kardium.local"
+  ],
+
+  "write": [
+    "~/.gradle-sandbox",
+    "~/.m2",
+    "/tmp"
+  ],
+
+  "env": {
+    "GRADLE_USER_HOME": "~/.gradle-sandbox"
+  }
+}

@@ -8,7 +8,7 @@ description: Implement code changes from planner-generated Case files under agen
 ## Workflow
 
 1. Read the selected Case file in `agent_docs/cases/`.
-2. Validate the Case against `$CODEX_HOME/skills/planner/templates/CASE_TEMPLATE.md` (source of truth) when available.
+2. Validate the Case against the planner sibling skill's `templates/CASE_TEMPLATE.md` (i.e. `../planner/templates/CASE_TEMPLATE.md` within the skills dir; source of truth) when available.
 - If the template file is unavailable, inform the user that the source-of-truth template could not be found, then continue with execution by validating required sections directly in the selected Case file.
 - If required sections or metadata are missing, stop implementation and ask for a corrected Case (or apply a minimal Case-file fix first if the user asks).
 3. Classify Case type from filename:

@@ -55,7 +55,7 @@ Use this checklist to keep reviews consistent and mentor-oriented.
 
 - If must-fix findings exist, create one follow-up Case per finding in `agent_docs/cases/`.
 - Use filename pattern `CASE_<feature-branch-slug>-<finding-slug>-must-fix.md`.
-- Use `$CODEX_HOME/skills/planner/templates/CASE_TEMPLATE.md` format when available.
+- Use the planner sibling skill's `templates/CASE_TEMPLATE.md` (i.e. `../planner/templates/CASE_TEMPLATE.md` within the skills dir) format when available.
 - If the template is unavailable, inform the user and continue with the same required planner Case sections.
 - Keep each Case scope limited to one must-fix finding from the current review.
 - Include verification commands tied to that must-fix finding.

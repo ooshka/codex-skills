@@ -48,7 +48,7 @@ Perform collaborative technical review with emphasis on long-term maintainabilit
 5. Must-fix remediation loop (feature branch mode):
 - Trigger only when one or more must-fix findings exist.
 - Create one new Case file per must-fix finding under `agent_docs/cases/` for the current review pass.
-- Use `$CODEX_HOME/skills/planner/templates/CASE_TEMPLATE.md` structure and required sections when available.
+- Use the planner sibling skill's `templates/CASE_TEMPLATE.md` (i.e. `../planner/templates/CASE_TEMPLATE.md` within the skills dir) structure and required sections when available.
 - If the template is unavailable, inform the user and continue by creating a Case that includes all required sections from the planner template format.
 - Name each file as `CASE_<feature-branch-slug>-<finding-slug>-must-fix.md` (normalize to lowercase hyphen-case).
 - Fill the Case with:
