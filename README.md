@@ -21,10 +21,13 @@ claude/   skills linked into ~/.claude/skills only
 
 Current skills:
 
-- `shared/planner`, `shared/implementor`, `shared/reviewer`, `shared/slice-runner`
-  — harness-agnostic planning/implementation/review workflow.
 - `claude/worktree` — Claude-only; depends on Claude's OS sandbox and writes
   `.claude/settings.local.json`, so it has no Codex equivalent.
+- `claude/pr-review`, `claude/pr-triage`, `claude/pr-drift`, `claude/pr-draft`
+  — PR review workflow over `pr_review/*.md` files: independent agent review,
+  triage of user and agent comments, line re-anchoring, and drafting
+  author-facing comments. The file format matches the review tooling in the
+  user's Neovim config (`lua/user/review.lua`).
 
 ## Install
 

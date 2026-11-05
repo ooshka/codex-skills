@@ -1,4 +1,0 @@
-interface:
-  display_name: "Planner"
-  short_description: "Plan milestone-aligned next slice and executable Cases"
-  default_prompt: "Use $planner to assess this repository roadmap, balance feature delivery vs hardening, and produce the next small milestone-aligned Case in agent_docs/."

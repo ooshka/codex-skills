@@ -1,4 +1,0 @@
-interface:
-  display_name: "Reviewer"
-  short_description: "Review implementor changes and mentor quality"
-  default_prompt: "Use $reviewer to inspect implementor branch changes for architecture, idioms, and merge readiness."
