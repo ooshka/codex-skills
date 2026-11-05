@@ -6,9 +6,9 @@ description: Review the current branch's changes as an independent reviewer and 
 # PR review
 
 Write an independent code review of the current branch to
-`pr_review/agent_review.md`. The user writes their own review separately and
-compares the two later, so the review must stand on its own and the chat must
-not reveal its contents.
+`pr_review/agent_review.md` for the user (see Voice below). The user writes
+their own review separately and compares the two later, so the review must
+stand on its own and the chat must not reveal its contents.
 
 ## Workflow
 
@@ -71,3 +71,17 @@ not reveal its contents.
 - Body: what the problem is, why it matters, and a concrete suggestion. Use
   further `path:line` references inline where helpful; never use `## ` headings
   inside a body.
+
+## Voice
+
+The reader is the user, a senior engineer reviewing this PR alongside you, not
+the PR author. Write the way two senior engineers talk while working through a
+review together:
+
+- Be direct and candid, including about uncertainty: "not sure this matters
+  if X is always sorted, worth checking", "I think this is fine but ...".
+- Share reasoning and evidence (what you traced, which callers you checked)
+  so the user can verify or disagree quickly.
+- Skip politeness padding, softening and praise; nothing here is sent to the
+  author as written. `/pr-draft` produces author-facing wording later.
+- Say what you would push back on, and what you would let slide.
