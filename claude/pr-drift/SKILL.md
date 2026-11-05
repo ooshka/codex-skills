@@ -7,7 +7,7 @@ description: Re-anchor the line references in every pr_review/*.md review file a
 
 Review entries point at `path:line` ranges. When the branch changes, those
 numbers go stale. This skill updates them in every `pr_review/*.md` file
-(`dev_review.md`, `agent_review.md`, `triage.md`, `outgoing.md`).
+(`dev_review.md`, `agent_review.md`, `outgoing.md`).
 
 ## Entry format
 

@@ -54,7 +54,7 @@ stand on its own and the chat must not reveal its contents.
 
 ```markdown
 ## <repo-relative path>:<line>            (or <path>:<start>-<end>)
-<!-- review-id: <id> sha: <short sha> category: <category> severity: <severity> snippet: <anchor text> -->
+<!-- review-id: <id> sha: <short sha> severity: <severity> snippet: <anchor text> -->
 
 <comment body in markdown>
 ```
@@ -63,14 +63,16 @@ stand on its own and the chat must not reveal its contents.
   diff). For removed code, anchor to the nearest surviving line and say what was
   removed.
 - `review-id`: 6 random lowercase hex characters, unique within the file.
-- `category`: one of `correctness`, `design`, `tests`, `readability`, `nit`.
 - `severity`: one of `blocker`, `major`, `minor`, `nit`.
 - `snippet`: the first non-blank line of the anchored range, whitespace-trimmed,
   cut to 80 characters, with any `--` replaced by `- -`. It must be the last
   field on the line.
 - Body: what the problem is, why it matters, and a concrete suggestion. Use
   further `path:line` references inline where helpful; never use `## ` headings
-  inside a body.
+  inside a body, and never start a line with `A: `, `D: ` or `! ` (those mark
+  the discussion that follows in `/pr-discuss`).
+- Hard-wrap every line at 80 characters. Never wrap `#` headings or
+  `<!-- ... -->` lines; tools parse those as single lines.
 
 ## Voice
 
