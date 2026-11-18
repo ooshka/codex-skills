@@ -23,11 +23,6 @@ Current skills:
 
 - `claude/worktree` — Claude-only; depends on Claude's OS sandbox and writes
   `.claude/settings.local.json`, so it has no Codex equivalent.
-- `claude/pr-review`, `claude/pr-discuss`, `claude/pr-drift`, `claude/pr-draft`
-  — PR review workflow over `pr_review/*.md` files: independent agent review,
-  `A:`/`D:` discussion inside the user's and agent's review files, line
-  re-anchoring, and drafting author-facing comments from `!`-marked entries. The file format matches the review tooling in the
-  user's Neovim config (`lua/user/review.lua`).
 
 ## Install
 
