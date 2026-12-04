@@ -21,6 +21,8 @@ claude/   skills linked into ~/.claude/skills only
 
 Current skills:
 
+- `claude/todo` — Claude-only; a global todo list ranked by priority and due date,
+  stored in `~/.todo/todo.json` and tagged with areas from the org knowledge graph.
 - `claude/worktree` — Claude-only; depends on Claude's OS sandbox and writes
   `.claude/settings.local.json`, so it has no Codex equivalent.
 
