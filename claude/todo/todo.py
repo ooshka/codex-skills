@@ -98,41 +98,53 @@ def place(db, it, index=None):
     db["items"].insert(pos, it)
 
 
-def fmt(it, rank=None):
-    head = f"{rank}. " if rank is not None else ""
-    tags = f" [{it['area']}]" if it.get("area") else ""
-    lines = [f"{head}#{it['id']} {it['title']}{tags}"]
+RULE_WIDTH = 60
+
+
+def fmt(it):
+    """One item: a headline row, then detail rows indented under the title."""
+    prefix = "  "
+    ident = f"{it['id']:>3}"
+    area = f"  [{it['area']}]" if it.get("area") else ""
+    lines = [f"{prefix}{ident}  {it['title']}{area}"]
+    pad = " " * (len(prefix) + len(ident) + 2)
     if snoozed(it):
-        lines.append(f"     snoozed until {it['snooze_until']}")
+        lines.append(f"{pad}\u23f8 snoozed until {it['snooze_until']}")
     for link in it.get("links", []):
-        lines.append(f"     link: {link}")
+        lines.append(f"{pad}\u2197 {link}")
     for n in it.get("notes", []):
-        lines.append(f"     note ({n['date']}): {n['text']}")
+        lines.append(f"{pad}\u2022 {n['text']}  ({n['date']})")
     if it.get("status"):
-        lines.append(f"     {it['status']} {it['closed']}" + (f": {it['reason']}" if it.get("reason") else ""))
+        mark = "\u2713" if it["status"] == "done" else "\u2717"
+        reason = f": {it['reason']}" if it.get("reason") else ""
+        lines.append(f"{pad}{mark} {it['status']} {it['closed']}{reason}")
     return "\n".join(lines)
+
+
+def heading(label, count):
+    text = f"\u2500\u2500 {label} ({count}) "
+    return text + "\u2500" * max(RULE_WIDTH - len(text), 0)
 
 
 def cmd_list(db, a):
     shown = 0
-    rank = 1
     hidden = 0
+    blocks = []
     for prio in PRIORITIES:
         items = [i for i in bucket(db, prio) if a.all or not snoozed(i)]
         if a.area:
             items = [i for i in items if i.get("area") == a.area]
         room = len(items) if a.all else max(a.limit - shown, 0)
         hidden += max(len(items) - room, 0)
-        items = items[:room]
-        if not items:
+        visible = items[:room]
+        if not visible:
             continue
-        print(f"== {prio.upper()} ==")
-        for it in items:
-            print(fmt(it, rank))
-            rank += 1
-        shown += len(items)
-    if shown == 0:
-        print("No active items.")
+        rows = [heading(prio.upper(), len(items))]
+        for it in visible:
+            rows.append(fmt(it))
+        blocks.append("\n".join(rows))
+        shown += len(visible)
+    print("\n\n".join(blocks) if blocks else "No active items.")
     n_snoozed = sum(1 for i in db["items"] if snoozed(i))
     extra = []
     if hidden:
@@ -140,7 +152,7 @@ def cmd_list(db, a):
     if n_snoozed and not a.all:
         extra.append(f"{n_snoozed} snoozed")
     if extra:
-        print(f"({'; '.join(extra)}; use list --all)")
+        print(f"\n({'; '.join(extra)}; use list --all)")
 
 
 def cmd_add(db, a):

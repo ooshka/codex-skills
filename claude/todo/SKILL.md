@@ -34,9 +34,9 @@ Helper: `python3 ~/.claude/skills/todo/todo.py <cmd>` (below: `todo.py`).
 - **Add:** extract title, priority, area, and any links (URLs, ADO case numbers,
   PRs). Omit what the user did not give and the defaults apply; don't ask. "Urgent",
   "top of the list" or "next up" means `--top` (with `--priority p1` if implied).
-- **Reorder:** "put 4 above 2" → `move <id of 4> --before <id of 2>`; "make the
-  nexus one first" → `move ID --top`; "3 to p3" → `edit <id of 3> --priority p3`;
-  "bump 5 to p1 and put it first" → `move <id of 5> --priority p1 --top`. Map words
+- **Reorder:** "move 4 above 2" → `move 4 --before 2`; "make the
+  nexus one first" → `move ID --top`; "3 to p3" → `edit 3 --priority p3`;
+  "bump 5 to p1 and put it first" → `move 5 --priority p1 --top`. Map words
   to buckets: high/urgent → p1, medium/normal → p2, low/someday → p3.
 - **Complete / drop / note / edit / snooze / reopen:** map to the command.
 - **"What did I finish this week?"** and similar: `archive --since <date> --status done`.
@@ -46,15 +46,12 @@ from today's date in context, and say which date you used.
 
 ### Identifying items
 
-Every item has a permanent `#id`; the leading `N.` is only its current rank in the
-summary.
-- `#7` or "id 7" means id 7.
-- A bare number ("complete 3") means rank 3 in the **most recent summary shown in
-  this conversation**. If no summary has been shown, run `list` first and confirm.
-  After a reorder, ranks change: use the helper's new output for later references.
+Items are referred to only by their permanent id, the number shown at the start of
+each summary line; the summary has no separate rank.
+- A bare number ("move 4 above 2", "3 to p3", "done 7") or `#7` is an id.
 - A description ("the nexus one") is matched against titles; if more than one item
   could match, ask instead of guessing.
-- Always state the `#id` and title you acted on.
+- Always state the id and title you acted on.
 
 ### Areas
 
@@ -65,7 +62,6 @@ it.
 
 ## Presenting the summary
 
-Show the helper's output as a compact list keeping the bucket headings, ranks,
-`#id`s, area, links and notes. Do not invent or reorder items; the helper's order is
+Show the helper's output as a compact list keeping the bucket headings, ids, area, links and notes. Do not invent or reorder items; the helper's order is
 authoritative. After a change, a one-line confirmation is enough (for a move, show
 the bucket's new order the helper prints); don't reprint the whole list unless asked.
